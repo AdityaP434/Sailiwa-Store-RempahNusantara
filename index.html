@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sailiwa Store - Rempah Nusantara Original Sumatra, Jasa Desain & Kaos Custom</title>
+    
+    <!-- Memuat Tailwind CSS untuk tata letak responsif & modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Memuat Font Google: Plus Jakarta Sans & Playfair Display untuk kesan elegan & santai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Memuat Lucide Icons untuk ikon tajam dan bersih -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Fungsi Awal Render Logo SVG agar siap sebelum elemen gambar di body dimuat -->
+    <script>
+        function renderSailiwaSvgLogo(imgElement) {
+            if (!imgElement || !imgElement.parentElement) return;
+            const wrapper = imgElement.parentElement;
+            wrapper.innerHTML = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 540" class="h-8 w-auto" role="img" aria-label="Logo Sailiwa Product">
+                    <!-- Monogram SP Oranye -->
+                    <path fill="#EC7927" fill-rule="evenodd" d="M 8 530 L 92 452 L 228 452 C 262 452, 276 432, 281 408 C 286 384, 274 368, 242 368 L 192 368 C 112 368, 92 312, 108 242 C 124 172, 178 148, 248 148 L 598 148 C 678 148, 706 196, 692 264 C 678 332, 628 368, 552 368 L 468 368 L 434 530 L 346 530 L 380 368 L 352 368 C 366 446, 324 530, 224 530 L 8 530 Z M 232 220 C 194 220, 182 246, 188 272 C 192 290, 206 296, 232 296 L 395 296 L 411 220 Z M 498 220 L 483 296 L 552 296 C 584 296, 602 280, 608 256 C 613 234, 598 220, 568 220 Z"/>
+                    <!-- Tiga Lengkungan Coklat Tua -->
+                    <path fill="#7B3908" d="M 426 116 C 585 32, 735 28, 788 106 C 836 178, 782 356, 476 492 C 686 376, 754 242, 728 142 C 708 76, 588 68, 426 116 Z"/>
+                    <path fill="#7B3908" d="M 728 2 C 885 18, 938 128, 912 246 C 886 352, 782 406, 686 424 C 792 364, 854 274, 852 174 C 850 88, 804 32, 728 2 Z"/>
+                    <path fill="#7B3908" d="M 984 86 C 1022 182, 1002 284, 926 356 C 966 274, 982 186, 968 116 Z"/>
+                </svg>
+            `;
+        }
+
+        // Fungsi Fallback Ilustrasi SVG Spesifik Sesuai Jenis Produk Jika Gambar Gagal Dimuat
+        function handleImageFallback(imgElement, labelText) {
+            if (!imgElement) return;
+            imgElement.onerror = null;
+            const upperLabel = String(labelText || "Sailiwa Store").toUpperCase();
+            let graphicSvg = "";
+
+            if (upperLabel.includes("KAYU MANIS") || upperLabel.includes("SECANG") || upperLabel.includes("MASOYI")) {
+                graphicSvg = `
+                    <g transform="translate(320,175) rotate(-18)">
+                        <rect x="-110" y="-22" width="220" height="44" rx="22" fill="#8C4A27" stroke="#E2B170" stroke-width="3"/>
+                        <circle cx="-110" cy="0" r="22" fill="#5A2D16" stroke="#E2B170" stroke-width="3"/>
+                        <circle cx="-110" cy="0" r="10" fill="#231914"/>
+                    </g>
+                    <g transform="translate(325,215) rotate(12)">
+                        <rect x="-105" y="-20" width="210" height="40" rx="20" fill="#A05832" stroke="#E2B170" stroke-width="3"/>
+                        <circle cx="105" cy="0" r="20" fill="#5A2D16" stroke="#E2B170" stroke-width="3"/>
+                        <circle cx="105" cy="0" r="9" fill="#231914"/>
+                    </g>
+                `;
+            } else if (upperLabel.includes("CABE")) {
+                graphicSvg = `
+                    <path d="M250,235 Q310,245 385,155 Q395,142 380,140 Q315,195 250,235 Z" fill="#C93B2B" stroke="#E2B170" stroke-width="2.5"/>
+                    <path d="M382,143 Q398,125 412,132" fill="none" stroke="#6B8E23" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M235,205 Q295,220 355,135 Q365,122 350,120 Q290,170 235,205 Z" fill="#A8281B" stroke="#E2B170" stroke-width="2"/>
+                `;
+            } else if (upperLabel.includes("BUBUK")) {
+                graphicSvg = `
+                    <path d="M210,245 Q320,115 430,245 Z" fill="#B67A45" stroke="#E2B170" stroke-width="3"/>
+                    <ellipse cx="320" cy="245" rx="115" ry="16" fill="#8D582B"/>
+                `;
+            } else if (upperLabel.includes("BUNGA LAWANG")) {
+                graphicSvg = `
+                    <g transform="translate(320,190)" fill="#8C4A27" stroke="#E2B170" stroke-width="2.5">
+                        <polygon points="0,-65 16,-18 65,-18 25,10 40,58 0,28 -40,58 -25,10 -65,-18 -16,-18"/>
+                        <circle cx="0" cy="0" r="12" fill="#3B2418"/>
+                    </g>
+                `;
+            } else if (upperLabel.includes("KAOS")) {
+                graphicSvg = `
+                    <path d="M245,130 L285,115 Q320,132 355,115 L395,130 L425,170 L392,190 L375,165 L375,260 L265,260 L265,165 L248,190 L215,170 Z" fill="#31231C" stroke="#E2B170" stroke-width="3"/>
+                `;
+            } else if (upperLabel.includes("DESAIN") || upperLabel.includes("BANNER") || upperLabel.includes("LOGO") || upperLabel.includes("STIKER") || upperLabel.includes("CETAK")) {
+                graphicSvg = `
+                    <rect x="235" y="125" width="170" height="125" rx="16" fill="#31231C" stroke="#E2B170" stroke-width="3"/>
+                    <circle cx="285" cy="170" r="18" fill="#C88A55"/>
+                    <path d="M255,230 L305,185 L340,215 L365,195 L390,230 Z" fill="#E2B170"/>
+                `;
+            } else {
+                graphicSvg = `
+                    <g fill="#C88A55" stroke="#E2B170" stroke-width="2">
+                        <ellipse cx="290" cy="180" rx="22" ry="15" transform="rotate(-25 290 180)"/>
+                        <ellipse cx="345" cy="175" rx="22" ry="15" transform="rotate(20 345 175)"/>
+                        <ellipse cx="315" cy="215" rx="24" ry="16" transform="rotate(10 315 215)"/>
+                        <ellipse cx="270" cy="218" rx="19" ry="13" transform="rotate(-15 270 218)"/>
+                        <ellipse cx="360" cy="215" rx="19" ry="13" transform="rotate(35 360 215)"/>
+                    </g>
+                `;
+            }
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+                <defs>
+                    <radialGradient id="bgGrad" cx="50%" cy="45%" r="65%">
+                        <stop offset="0%" stop-color="#35251D"/>
+                        <stop offset="100%" stop-color="#18110D"/>
+                    </radialGradient>
+                </defs>
+                <rect width="640" height="420" fill="url(#bgGrad)"/>
+                <circle cx="320" cy="190" r="110" fill="#C88A55" fill-opacity="0.08" stroke="#C88A55" stroke-opacity="0.3" stroke-width="2"/>
+                ${graphicSvg}
+                <text x="50%" y="325" dominant-baseline="middle" text-anchor="middle" fill="#F4ECE4" font-family="Georgia, serif" font-size="22" font-weight="bold">${labelText}</text>
+                <text x="50%" y="356" dominant-baseline="middle" text-anchor="middle" fill="#C88A55" font-family="sans-serif" font-size="13" letter-spacing="2">SAILIWA STORE • ORIGINAL SUMATRA</text>
+            </svg>`;
+            imgElement.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+    </script>
+
+    <!-- Konfigurasi Warna Kustom Tailwind (Nuansa Coklat Gelap Modern & Santai) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        espresso: {
+                            950: '#120C09', // Latar paling gelap
+                            900: '#18110D', // Latar utama coklat tua hangat
+                            800: '#231914', // Permukaan kartu
+                            700: '#31231C', // Hover & border halus
+                            600: '#453228', // Garis pembatas
+                        },
+                        caramel: {
+                            400: '#E2B170', // Sorotan emas kayu manis
+                            500: '#C88A55', // Aksen utama caramel gold
+                            600: '#A96E3D', // Hover tombol
+                        },
+                        cream: {
+                            100: '#F4ECE4', // Teks krem hangat utama
+                            200: '#D8C8B8', // Teks sekunder
+                            300: '#A89482', // Teks redup / keterangan
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Kustomisasi scrollbar halus sesuai tema coklat gelap */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #120C09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #453228;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C88A55;
+        }
+        
+        /* Efek tekstur halus pada latar hero */
+        .hero-pattern {
+            background-image: radial-gradient(circle at 20% 25%, rgba(200, 138, 85, 0.14) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 75%, rgba(226, 177, 112, 0.08) 0%, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-espresso-900 text-cream-100 font-sans antialiased selection:bg-caramel-500 selection:text-espresso-950">
+
+    <!-- ===================================================================== -->
+    <!-- 1. NAVIGASI UTAMA (STICKY GLASSMORPHISM)                              -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-espresso-950/85 backdrop-blur-md border-b border-espresso-700/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo & Nama Brand -->
+                <a href="#profil" class="flex items-center gap-3 group">
+                    <div class="h-11 px-2.5 rounded-xl bg-[#F7EFE6] border border-caramel-500/40 flex items-center justify-center shadow-lg shadow-espresso-950/50 group-hover:scale-105 transition-transform">
+                        <img 
+                            src="logo sailiwa.png" 
+                            alt="Logo Sailiwa Store" 
+                            onerror="renderSailiwaSvgLogo(this)"
+                            class="h-8 w-auto object-contain"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-lg sm:text-xl tracking-wide text-cream-100 block leading-none">
+                            SAILIWA <span class="text-caramel-400">STORE</span>
+                        </span>
+                        <span class="text-[11px] text-cream-300 tracking-wider uppercase">Rempah Sumatra • Desain • Apparel</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-cream-200">
+                    <a href="#profil" class="hover:text-caramel-400 transition-colors">Profil</a>
+                    <a href="#katalog" class="hover:text-caramel-400 transition-colors">Katalog Rempah (40+)</a>
+                    <a href="#layanan" class="hover:text-caramel-400 transition-colors">Jasa Desain & Kaos</a>
+                    <a href="#galeri" class="hover:text-caramel-400 transition-colors">Galeri</a>
+                    <a href="#lokasi" class="hover:text-caramel-400 transition-colors">Lokasi & Jam Buka</a>
+                </nav>
+
+                <!-- Tombol WA Cepat & Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openWhatsAppGeneral()" class="hidden sm:inline-flex items-center gap-2 bg-caramel-500 hover:bg-caramel-600 text-espresso-950 font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-md shadow-caramel-500/15 active:scale-95">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Hubungi WA</span>
+                    </button>
+                    
+                    <!-- Tombol Hamburger Mobile -->
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-espresso-800 border border-espresso-700 text-cream-100 hover:border-caramel-500">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-espresso-950 border-b border-espresso-700 px-4 pt-2 pb-5 space-y-2">
+            <a href="#profil" class="mobile-link block px-3 py-2.5 rounded-lg text-cream-200 hover:bg-espresso-800 hover:text-caramel-400">Profil Utama</a>
+            <a href="#katalog" class="mobile-link block px-3 py-2.5 rounded-lg text-cream-200 hover:bg-espresso-800 hover:text-caramel-400">Katalog 40+ Rempah Sumatra</a>
+            <a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-lg text-cream-200 hover:bg-espresso-800 hover:text-caramel-400">Jasa Desain & Kaos Custom</a>
+            <a href="#galeri" class="mobile-link block px-3 py-2.5 rounded-lg text-cream-200 hover:bg-espresso-800 hover:text-caramel-400">Galeri Foto</a>
+            <a href="#lokasi" class="mobile-link block px-3 py-2.5 rounded-lg text-cream-200 hover:bg-espresso-800 hover:text-caramel-400">Lokasi & Jam Buka</a>
+            <button onclick="openWhatsAppGeneral()" class="w-full mt-2 flex items-center justify-center gap-2 bg-caramel-500 text-espresso-950 font-semibold py-3 rounded-xl">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Chat WhatsApp Sailiwa Store</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. HERO / PROFIL UTAMA SAILIWA STORE                                  -->
+    <!-- ===================================================================== -->
+    <section id="profil" class="relative hero-pattern py-14 sm:py-24 border-b border-espresso-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Kolom Kiri: Perkenalan Brand -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso-800 border border-espresso-600 text-caramel-400 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-caramel-400 animate-pulse"></span>
+                        <span>Rempah Nusantara Original Sumatra & Layanan Kreatif</span>
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-[50px] font-bold text-cream-100 leading-tight">
+                        Keaslian <span class="text-caramel-400 italic">Rempah Nusantara Original Sumatra</span> & Sentuhan Kreatif untuk Usaha Anda.
+                    </h1>
+
+                    <p class="text-cream-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Selamat datang di <strong class="text-cream-100">Sailiwa Store</strong>. Kami adalah penyedia utama <strong class="text-caramel-400 font-semibold">40+ jenis Rempah Nusantara Original Sumatra</strong> dalam bentuk kering, biji, dan bubuk murni untuk kebutuhan dapur, kuliner, maupun pasokan usaha. Selain rempah, kami juga melayani <span class="text-caramel-400 font-medium">jasa desain media cetak</span> serta pembuatan <span class="text-caramel-400 font-medium">kaos custom</span> dengan pengerjaan rapi dan bersahabat.
+                    </p>
+
+                    <!-- Tombol Aksi Utama -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <button onclick="openWhatsAppGeneral()" class="inline-flex items-center justify-center gap-2.5 bg-caramel-500 hover:bg-caramel-600 text-espresso-950 font-bold px-6 py-4 rounded-2xl transition-all shadow-lg shadow-caramel-500/20 active:scale-95">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Hubungi WhatsApp Kami</span>
+                        </button>
+                        <a href="#katalog" class="inline-flex items-center justify-center gap-2 bg-espresso-800 hover:bg-espresso-700 text-cream-100 border border-espresso-600 font-semibold px-6 py-4 rounded-2xl transition-all">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-caramel-400"></i>
+                            <span>Lihat 40+ Katalog Rempah</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlight 3 Pilar Layanan -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-espresso-800">
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-caramel-400">40+ Jenis</p>
+                            <p class="text-xs sm:text-sm text-cream-300 mt-0.5">Original Sumatra</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-caramel-400">Desain Cetak</p>
+                            <p class="text-xs sm:text-sm text-cream-300 mt-0.5">Banner, Logo & Stiker</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-caramel-400">Kaos Custom</p>
+                            <p class="text-xs sm:text-sm text-cream-300 mt-0.5">Satuan & Komunitas</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kartu Profil Visual dengan Foto Produk -->
+                <div class="lg:col-span-5">
+                    <div class="bg-espresso-800/95 border border-espresso-600 rounded-3xl overflow-hidden shadow-2xl relative">
+                        <!-- Header Foto Rempah Original Sumatra -->
+                        <div class="relative h-48 sm:h-52 bg-espresso-950 overflow-hidden">
+                            <img 
+                                src="kumpulan rempah.jpg" 
+                                alt="Rempah Nusantara Original Sumatra - Sailiwa Store" 
+                                onerror="handleImageFallback(this, 'Rempah Nusantara Sumatra')"
+                                class="w-full h-full object-cover opacity-85"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso-800 via-espresso-900/40 to-transparent"></div>
+                            <div class="absolute bottom-4 left-6 right-6 flex items-end justify-between">
+                                <div>
+                                    <p class="text-xs uppercase tracking-widest text-caramel-400 font-semibold">Profil Resmi</p>
+                                    <h2 class="font-serif text-2xl font-bold text-cream-100 mt-0.5">Sailiwa Store</h2>
+                                </div>
+                                <div class="h-12 px-3 rounded-2xl bg-[#F7EFE6] border border-caramel-500/50 flex items-center justify-center shadow-lg">
+                                    <img 
+                                        src="logo sailiwa.png" 
+                                        alt="Logo Sailiwa Product" 
+                                        onerror="renderSailiwaSvgLogo(this)"
+                                        class="h-8 w-auto object-contain"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-7 pt-4">
+                            <div class="space-y-3.5 mb-6">
+                                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-espresso-900/80 border border-espresso-700/80">
+                                    <div class="p-2 rounded-xl bg-caramel-500/15 text-caramel-400 mt-0.5">
+                                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-cream-100 text-sm">Rempah Nusantara Original Sumatra (Utama)</h3>
+                                        <p class="text-xs text-cream-300 mt-1 leading-relaxed">Tersedia 40+ varian rempah asli Sumatra berkualitas tinggi siap kirim eceran maupun partai.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-espresso-900/80 border border-espresso-700/80">
+                                    <div class="p-2 rounded-xl bg-caramel-500/15 text-caramel-400 mt-0.5">
+                                        <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-cream-100 text-sm">Jasa Desain Media Cetak</h3>
+                                        <p class="text-xs text-cream-300 mt-1 leading-relaxed">Pembuatan desain banner spanduk, logo brand, stiker label kemasan, brosur, dan kebutuhan promosi.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-espresso-900/80 border border-espresso-700/80">
+                                    <div class="p-2 rounded-xl bg-caramel-500/15 text-caramel-400 mt-0.5">
+                                        <i data-lucide="shirt" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-cream-100 text-sm">Penjualan Kaos Custom</h3>
+                                        <p class="text-xs text-cream-300 mt-1 leading-relaxed">Bahan katun nyaman dengan sablon tajam dan awet untuk seragam usaha, acara, maupun pemakaian harian.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-espresso-950/70 rounded-2xl p-4 border border-espresso-700 flex items-center justify-between gap-3">
+                                <div class="text-xs text-cream-200">
+                                    <span class="text-caramel-400 font-semibold block">Info Harga & Pemesanan:</span>
+                                    Konsultasi langsung ramah & cepat via WhatsApp
+                                </div>
+                                <button onclick="openWhatsAppGeneral()" class="shrink-0 px-3.5 py-2 rounded-xl bg-caramel-500/20 hover:bg-caramel-500 text-caramel-400 hover:text-espresso-950 border border-caramel-500/40 text-xs font-bold transition-all">
+                                    Chat WA →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. KATALOG PRODUK REMPAH-REMPAH (40+ PRODUK ASLI + GAMBAR TIAP ITEM)  -->
+    <!-- ===================================================================== -->
+    <section id="katalog" class="py-16 sm:py-24 bg-espresso-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Judul Seksi -->
+            <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-caramel-400">Rempah Nusantara Original Sumatra</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream-100 mt-2">Katalog 40+ Produk Rempah</h2>
+                <p class="text-cream-300 text-sm sm:text-base mt-3">
+                    Pilih rempah asli Sumatra yang Anda butuhkan. <strong class="text-cream-100">Klik gambar atau kartu produk untuk melihat foto ukuran penuh</strong> beserta keterangan detail di dalam gambar.
+                </p>
+            </div>
+
+            <!-- Bar Pencarian & Filter Kategori -->
+            <div class="bg-espresso-800 border border-espresso-700 rounded-2xl p-4 sm:p-5 mb-8 shadow-lg">
+                <div class="flex flex-col lg:flex-row gap-4 justify-between items-stretch lg:items-center">
+                    
+                    <!-- Input Pencarian -->
+                    <div class="relative flex-1 max-w-md">
+                        <i data-lucide="search" class="w-4 h-4 text-cream-300 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="search-spice" 
+                            placeholder="Cari rempah (misal: Kayu Manis, Lada, Cabe, Ketumbar)..." 
+                            class="w-full bg-espresso-950 border border-espresso-600 focus:border-caramel-500 rounded-xl pl-10 pr-4 py-2.5 text-sm text-cream-100 placeholder-cream-300/60 focus:outline-none transition-colors"
+                        >
+                    </div>
+
+                    <!-- Tab Filter Kategori -->
+                    <div id="category-filters" class="flex flex-wrap gap-2">
+                        <button data-category="Semua" class="cat-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-caramel-500 text-espresso-950 transition-all">
+                            Semua (40+)
+                        </button>
+                        <button data-category="Kayu Manis" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-espresso-900 text-cream-200 border border-espresso-600 hover:border-caramel-500 transition-all">
+                            Kayu Manis
+                        </button>
+                        <button data-category="Lada & Cabe" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-espresso-900 text-cream-200 border border-espresso-600 hover:border-caramel-500 transition-all">
+                            Lada & Cabe
+                        </button>
+                        <button data-category="Ketumbar & Pala" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-espresso-900 text-cream-200 border border-espresso-600 hover:border-caramel-500 transition-all">
+                            Ketumbar & Pala
+                        </button>
+                        <button data-category="Biji & Rempah Lainnya" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-espresso-900 text-cream-200 border border-espresso-600 hover:border-caramel-500 transition-all">
+                            Biji & Rempah Lainnya
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Status Hasil Pencarian -->
+                <div class="mt-3 pt-3 border-t border-espresso-700/60 flex flex-wrap items-center justify-between gap-2 text-xs text-cream-300">
+                    <span id="catalog-count">Menampilkan 40 produk rempah Nusantara Original Sumatra</span>
+                    <div class="flex items-center gap-4">
+                        <button id="clear-selection-btn" class="hidden text-cream-200 hover:text-caramel-400 underline">Hapus Pilihan (<span id="selected-count-inline">0</span>)</button>
+                        <button id="reset-filter-btn" class="hidden text-caramel-400 hover:underline">Reset Pencarian</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Produk Rempah -->
+            <div id="spice-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+                <!-- Item produk akan dirender otomatis oleh JavaScript -->
+            </div>
+
+            <!-- Pesan Jika Pencarian Tidak Ditemukan -->
+            <div id="empty-state" class="hidden text-center py-14 bg-espresso-800/50 rounded-3xl border border-espresso-700 mt-4">
+                <i data-lucide="search-x" class="w-10 h-10 text-caramel-400 mx-auto mb-3"></i>
+                <h3 class="font-serif text-xl font-bold text-cream-100">Rempah Tidak Ditemukan</h3>
+                <p class="text-sm text-cream-300 mt-1 max-w-md mx-auto">Coba kata kunci lain atau tanyakan langsung ketersediaan rempah Sumatra lainnya lewat WhatsApp kami.</p>
+                <button onclick="openWhatsAppGeneral()" class="mt-4 inline-flex items-center gap-2 bg-caramel-500 text-espresso-950 font-semibold text-sm px-5 py-2.5 rounded-xl">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Tanyakan Rempah via WA</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. KATALOG JASA DESAIN MEDIA CETAK & KAOS CUSTOM (DENGAN GAMBAR)      -->
+    <!-- ===================================================================== -->
+    <section id="layanan" class="py-16 sm:py-24 bg-espresso-950 border-y border-espresso-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-caramel-400">Layanan Kreatif & Produksi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream-100 mt-2">Jasa Desain Media Cetak & Kaos Custom</h2>
+                <p class="text-cream-300 text-sm sm:text-base mt-3">
+                    Selain rempah-rempah, Sailiwa Store siap membantu kebutuhan branding visual dan pakaian custom untuk usaha, acara, maupun komunitas Anda. <strong class="text-cream-100">Klik gambar layanan untuk melihat tampilan penuh.</strong>
+                </p>
+            </div>
+
+            <!-- Grid Katalog Layanan Visual (Dirender dari SERVICE_PRODUCTS agar mudah diedit) -->
+            <div id="service-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kartu layanan desain & kaos custom dirender otomatis oleh JavaScript -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. GALERI FOTO MANUAL (MUDAH DIISI FOTO SENDIRI)                      -->
+    <!-- ===================================================================== -->
+    <section id="galeri" class="py-16 sm:py-24 bg-espresso-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-caramel-400">Dokumentasi & Portofolio</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream-100 mt-2">Galeri Sailiwa Store</h2>
+                    <p class="text-cream-300 text-sm sm:text-base mt-2 max-w-2xl">
+                        Koleksi dokumentasi Rempah Nusantara Original Sumatra, hasil karya desain media cetak, serta produksi kaos custom kami.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Grid Galeri Foto (Diisi dari konfigurasi MANUAL di bagian bawah kode) -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Slot foto galeri akan dirender otomatis dari variabel GALLERY_ITEMS -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. LOKASI, JAM BUKA & FOOTER PROFIL WHATSAPP                          -->
+    <!-- ===================================================================== -->
+    <footer id="lokasi" class="bg-espresso-950 border-t border-espresso-800 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-espresso-800">
+                
+                <!-- Kolom Info Toko, Alamat & Jam Buka Manual -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <div class="flex items-center gap-3.5">
+                            <div class="h-12 px-3 rounded-xl bg-[#F7EFE6] border border-caramel-500/40 flex items-center justify-center shadow-md shrink-0">
+                                <img 
+                                    src="logo sailiwa.png" 
+                                    alt="Logo Sailiwa Store" 
+                                    onerror="renderSailiwaSvgLogo(this)"
+                                    class="h-8 w-auto object-contain"
+                                >
+                            </div>
+                            <span class="font-serif font-bold text-2xl tracking-wide text-cream-100">
+                                SAILIWA <span class="text-caramel-400">STORE</span>
+                            </span>
+                        </div>
+                        <p class="text-cream-300 text-sm mt-3 leading-relaxed">
+                            Mitra terpercaya untuk kebutuhan Rempah Nusantara Original Sumatra, desain media cetak kreatif, dan kaos custom berkualitas.
+                        </p>
+                    </div>
+
+                    <!-- Kartu Alamat Manual -->
+                    <div class="bg-espresso-900 border border-espresso-700 rounded-2xl p-4 space-y-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-caramel-500/15 text-caramel-400 shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-caramel-400">Alamat Toko / Workshop</h4>
+                                <p id="store-address-display" class="text-sm text-cream-100 mt-1 leading-relaxed">
+                                    <!-- Diisi otomatis dari konfigurasi STORE_CONFIG -->
+                                </p>
+                                <p id="store-landmark-display" class="text-xs text-cream-300 mt-1 italic">
+                                    <!-- Diisi otomatis dari konfigurasi STORE_CONFIG -->
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-espresso-800 pt-4 flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-caramel-500/15 text-caramel-400 shrink-0">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-caramel-400">Jam Operasional</h4>
+                                <p id="store-hours-display" class="text-sm text-cream-100 mt-1 leading-relaxed whitespace-pre-line">
+                                    <!-- Diisi otomatis dari konfigurasi STORE_CONFIG -->
+                                </p>
+                                <button onclick="openWhatsAppAppointment()" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold bg-caramel-500/15 hover:bg-caramel-500 text-caramel-400 hover:text-espresso-950 border border-caramel-500/40 px-3 py-1.5 rounded-lg transition-all">
+                                    <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i>
+                                    <span>Buat Janji via WA</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-espresso-800 pt-4 flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-caramel-500/15 text-caramel-400 shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-caramel-400">Kontak WhatsApp Resmi</h4>
+                                <p id="store-phone-display" class="text-sm font-semibold text-cream-100 mt-1">
+                                    0859-7510-8745
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Profil Utama WhatsApp -->
+                    <div class="pt-1">
+                        <button onclick="openWhatsAppGeneral()" class="w-full flex items-center justify-center gap-3 bg-caramel-500 hover:bg-caramel-600 text-espresso-950 font-bold py-4 px-6 rounded-2xl transition-all shadow-lg shadow-caramel-500/15">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Chat WhatsApp (0859-7510-8745)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Frame Peta Lokasi Manual -->
+                <div class="lg:col-span-7">
+                    <div class="bg-espresso-900 border border-espresso-700 rounded-3xl p-4 h-full flex flex-col">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <span class="text-sm font-semibold text-cream-100 flex items-center gap-2">
+                                <i data-lucide="navigation" class="w-4 h-4 text-caramel-400"></i>
+                                Peta Lokasi Sailiwa Product (Bandung)
+                            </span>
+                            <a id="google-maps-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-caramel-400 hover:underline flex items-center gap-1">
+                                <span>Buka di Google Maps</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                        
+                        <!-- Wadah Peta Interaktif Google Maps Sailiwa Product -->
+                        <div id="map-container" class="flex-1 min-h-[280px] rounded-2xl bg-espresso-800 border border-espresso-700 overflow-hidden relative">
+                            <!-- Iframe Google Maps dirender otomatis dari STORE_CONFIG -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Bawah -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300">
+                <p>© <span id="current-year"></span> <strong class="text-cream-100">Sailiwa Store</strong>. Hak Cipta Dilindungi.</p>
+                <span>Rempah Nusantara Original Sumatra • Jasa Desain Media Cetak • Kaos Custom</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- FLOATING BAR TANYA BANYAK REMPAH SEKALIGUS & TOMBOL WA MELAYANG       -->
+    <!-- ===================================================================== -->
+    <div id="bulk-inquiry-bar" class="fixed bottom-20 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-md z-40 hidden bg-espresso-800/95 backdrop-blur-md border border-caramel-500 rounded-2xl p-4 shadow-2xl">
+        <div class="flex items-center justify-between gap-3">
+            <div>
+                <span class="text-xs text-caramel-400 font-bold uppercase tracking-wider block">Daftar Tanya Harga</span>
+                <p class="text-sm text-cream-100 font-semibold"><span id="bulk-count">0</span> produk rempah dipilih</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="clearSelectedSpices()" class="px-3 py-2 rounded-xl bg-espresso-900 text-cream-300 hover:text-cream-100 text-xs font-medium border border-espresso-600">
+                    Batal
+                </button>
+                <button onclick="sendBulkWhatsApp()" class="inline-flex items-center gap-1.5 bg-caramel-500 hover:bg-caramel-600 text-espresso-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition-all">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Tanya Semua di WA</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tombol WhatsApp Melayang Pojok Kanan Bawah -->
+    <button onclick="openWhatsAppGeneral()" aria-label="Chat WhatsApp Sailiwa Store" class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 bg-caramel-500 hover:bg-caramel-600 text-espresso-950 font-bold px-4 py-3.5 rounded-full shadow-xl shadow-espresso-950/80 border border-caramel-400/50 transition-transform hover:scale-105 active:scale-95">
+        <i data-lucide="message-circle" class="w-5 h-5"></i>
+        <span class="text-xs sm:text-sm">Chat WA</span>
+    </button>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL LIGHTBOX FULL GAMBAR PRODUK & GALERI (UNTUK BACA DESKRIPSI JELAS) -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-espresso-950/95 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center" onclick="closeLightbox()">
+        <div class="max-w-5xl w-full bg-espresso-800 border border-espresso-600 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[94vh]" onclick="event.stopPropagation()">
+            
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-espresso-700 shrink-0">
+                <div class="min-w-0">
+                    <span id="lightbox-badge" class="inline-block text-[11px] font-bold uppercase tracking-wider text-caramel-400 mb-0.5">Kategori</span>
+                    <h3 id="lightbox-title" class="font-serif font-bold text-base sm:text-xl text-cream-100 truncate">Judul Produk</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="zoom-toggle-btn" onclick="toggleLightboxZoom()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-espresso-900 hover:bg-espresso-700 text-cream-200 hover:text-caramel-400 border border-espresso-600 text-xs font-semibold transition-colors" title="Perbesar / Perkecil Gambar">
+                        <i id="zoom-toggle-icon" data-lucide="zoom-in" class="w-4 h-4"></i>
+                        <span id="zoom-toggle-text" class="hidden sm:inline">Perbesar</span>
+                    </button>
+                    <button onclick="closeLightbox()" aria-label="Tutup Preview" class="p-2 rounded-xl bg-espresso-900 hover:bg-espresso-700 text-cream-200 hover:text-caramel-400 border border-espresso-600 transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Gambar Full (Tidak Terpotong / Object-Contain + Bisa Di-Zoom & Scroll) -->
+            <div id="lightbox-img-container" class="bg-espresso-950 flex-1 overflow-auto flex items-center justify-center p-2 sm:p-4 min-h-[260px]">
+                <img 
+                    id="lightbox-img" 
+                    src="" 
+                    alt="Preview Gambar Penuh" 
+                    onclick="toggleLightboxZoom()"
+                    class="w-auto h-auto max-w-full max-h-[68vh] object-contain rounded-xl cursor-zoom-in transition-all duration-200 select-none"
+                >
+            </div>
+
+            <!-- Footer Modal: Deskripsi & Tombol Tanya WA Langsung -->
+            <div class="px-4 sm:px-6 py-3.5 bg-espresso-800 border-t border-espresso-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+                <p id="lightbox-caption" class="text-xs sm:text-sm text-cream-200 leading-relaxed">
+                    Keterangan produk
+                </p>
+                <button id="lightbox-wa-btn" class="hidden shrink-0 inline-flex items-center justify-center gap-2 bg-caramel-500 hover:bg-caramel-600 text-espresso-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all shadow-md">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Tanya Produk via WA</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SCRIPT PENGATURAN MUDAH & DATA 40+ PRODUK REMPAH                      -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * ====================================================================
+         * 1. PENGATURAN TOKO SAILIWA STORE (EDIT BAGIAN INI SESUAI DATA ANDA)
+         * ====================================================================
+         */
+        const STORE_CONFIG = {
+            // File Logo Resmi Sailiwa Store
+            logoUrl: "logo sailiwa.png",
+
+            // Nomor WhatsApp Resmi Sailiwa Store (Format 62 untuk link wa.me)
+            whatsappNumber: "6285975108745",
+            whatsappDisplay: "0859-7510-8745",
+
+            // Alamat Lengkap Sailiwa Product (Bandung)
+            address: "Jl. Peta Gg. Sukamulya I Dalam No.7, RT.01/RW.09, Suka Asih, Kec. Bojongloa Kaler, Kota Bandung, Jawa Barat 40233",
+
+            // Keterangan Patokan / Titik Google Maps
+            landmark: "Google Maps: Sailiwa Product (-6.936073, 107.592235)",
+
+            // Jadwal Jam Buka
+            operatingHours: "Setiap Hari (Janjian lewat WhatsApp terlebih dahulu)",
+
+            // Link Google Maps Langsung ke Sailiwa Product
+            googleMapsUrl: "https://www.google.com/maps/place/Sailiwa+Product/@-6.936073,107.5896601,17z/data=!4m6!3m5!1s0x2e68e96276785cb5:0x933f665d5dcdd620!8m2!3d-6.936073!4d107.592235!16s%2Fg%2F11s37qrky7?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D",
+
+            // Peta Interaktif Google Maps (Terpusat di Sailiwa Product -6.936073, 107.592235)
+            googleMapsEmbedSrc: "https://maps.google.com/maps?q=-6.936073,107.592235+(Sailiwa%20Product)&t=&z=17&ie=UTF8&iwloc=&output=embed"
+        };
+
+        /**
+         * ====================================================================
+         * 2. DAFTAR 40+ PRODUK REMPAH NUSANTARA ORIGINAL SUMATRA + FOTO PRODUK
+         * ====================================================================
+         */
+        const SPICES_DATA = [
+            { id: 1, name: "ADAS", category: "Biji & Rempah Lainnya", desc: "Biji adas kering pilihan beraroma manis segar untuk bumbu maupun herbal.", image: "adas.jpeg" },
+            { id: 2, name: "ASAM KANDIS", category: "Biji & Rempah Lainnya", desc: "Asam kandis kering asli Sumatra khas masakan gulai dan hidangan Nusantara.", image: "asam kandis.jpeg" },
+            { id: 3, name: "BUMBU MAKNYUS", category: "Biji & Rempah Lainnya", desc: "Racikan bumbu rempah spesial andalan Sailiwa Store untuk kelezatan masakan.", image: "asam kandis.jpeg" },
+            { id: 4, name: "BUNGA LAWANG", category: "Biji & Rempah Lainnya", desc: "Bunga lawang utuh berbentuk bintang dengan aroma rempah manis yang kuat.", image: "bunga lawang.jpeg" },
+            { id: 5, name: "CABE JAWA", category: "Lada & Cabe", desc: "Cabe jawa kering pilihan dengan rasa pedas hangat khas jamu dan masakan.", image: "cabe jawa.jpeg" },
+            { id: 6, name: "CABE TEJA", category: "Lada & Cabe", desc: "Cabe teja kering berkualitas dengan tingkat kepedasan mantap.", image: "cabe teja.jpeg" },
+            { id: 7, name: "CABE WH", category: "Lada & Cabe", desc: "Varian cabe kering WH pilihan siap untuk kebutuhan bumbu dapur dan usaha.", image: "cabe wh.jpeg" },
+            { id: 8, name: "CABE YINDAI", category: "Lada & Cabe", desc: "Cabe yindai kering bersih dengan warna merah cerah dan pedas menggugah.", image: "cabe yindai.jpeg" },
+            { id: 9, name: "CENGKEH", category: "Biji & Rempah Lainnya", desc: "Bunga cengkeh kering pilihan beraroma harum kuat untuk masakan dan minuman.", image: "cengkeh.jpeg" },
+            { id: 10, name: "JINTEN", category: "Biji & Rempah Lainnya", desc: "Biji jinten kering beraroma khas untuk opor, gulai, kari, dan bumbu dasar.", image: "jinten.jpeg" },
+            { id: 11, name: "KAPOLAGA ORI", category: "Biji & Rempah Lainnya", desc: "Buah kapolaga original kering berkualitas untuk penyedap kuah dan semur.", image: "kapolaga ori.jpeg" },
+            { id: 12, name: "KAPOLAGA PUTIH", category: "Biji & Rempah Lainnya", desc: "Kapolaga putih pilihan dengan aroma hangat menyegarkan.", image: "kapolaga putih.jpeg" },
+            { id: 13, name: "KASKAS", category: "Biji & Rempah Lainnya", desc: "Biji kaskas pilihan untuk campuran bumbu gulai, kari, dan masakan Timur Tengah.", image: "kaskas.jpeg" },
+            { id: 14, name: "KAYU MANIS 6CM", category: "Kayu Manis", desc: "Potongan kulit kayu manis asli Sumatra ukuran 6 cm rapi dan harum manis alami.", image: "kayu manis 6cm.jpeg" },
+            { id: 15, name: "KAYU MANIS ASALAN PANJANG", category: "Kayu Manis", desc: "Kayu manis asalan potongan panjang ekonomis untuk pasokan kuliner & minuman.", image: "kayu manis asalan panjang.jpeg" },
+            { id: 16, name: "KAYU MANIS ASALAN POTONG", category: "Kayu Manis", desc: "Kayu manis asalan ukuran potong praktis siap pakai untuk berbagai kebutuhan.", image: "kayu manis asalan potong.jpeg" },
+            { id: 17, name: "KAYU MANIS BUBUK", category: "Kayu Manis", desc: "Gilingan halus kayu manis murni wangi lembut untuk kue, kopi, dan masakan.", image: "kayu manis bubuk.jpeg" },
+            { id: 18, name: "KAYU MANIS GRADE A 12CM", category: "Kayu Manis", desc: "Kayu manis kualitas super Grade A gulungan rapi ukuran 12 cm.", image: "kayu manis grade a 12cm.jpeg" },
+            { id: 19, name: "KAYU MANIS GRADE B 12CM", category: "Kayu Manis", desc: "Kayu manis pilihan Grade B ukuran 12 cm dengan aroma manis hangat yang kuat.", image: "kayu manis grade b 12cm.jpeg" },
+            { id: 20, name: "KAYU MANIS STIK", category: "Kayu Manis", desc: "Kayu manis bentuk stik gulung cocok untuk seduhan minuman, kopi, dan garnish.", image: "kayu manis stik.jpeg" },
+            { id: 21, name: "KAYU MANIS UTUH", category: "Kayu Manis", desc: "Kulit kayu manis utuh pilihan siap olah untuk kebutuhan eceran maupun partai.", image: "kayu manis utuh.jpeg" },
+            { id: 22, name: "KAYU SECANG", category: "Biji & Rempah Lainnya", desc: "Serutan kayu secang kering untuk wedang uwuh dengan warna merah alami.", image: "kayu secang.jpeg" },
+            { id: 23, name: "KELAPA SANGRAI", category: "Biji & Rempah Lainnya", desc: "Kelapa sangrai gurih harum siap pakai untuk bumbu rendang, serundeng, dan urap.", image: "kelapa sangrai.jpeg" },
+            { id: 24, name: "KETUMBAR KUNING", category: "Ketumbar & Pala", desc: "Biji ketumbar kuning bersih beraroma harum kuat untuk bumbu masakan.", image: "ketumbar kuning.jpeg" },
+            { id: 25, name: "KETUMBAR KUNING BUBUK", category: "Ketumbar & Pala", desc: "Ketumbar kuning giling halus murni tanpa campuran siap pakai.", image: "ketumbar kuning bubuk.jpeg" },
+            { id: 26, name: "KETUMBAR ORI", category: "Ketumbar & Pala", desc: "Biji ketumbar original pilihan dengan cita rasa gurih aromatik alami.", image: "ketumbar ori.jpeg" },
+            { id: 27, name: "KETUMBAR ORI BUBUK", category: "Ketumbar & Pala", desc: "Bubuk ketumbar original halus praktis untuk marinasi dan bumbu goreng.", image: "ketumbar ori bubuk.jpeg" },
+            { id: 28, name: "KLUWEK", category: "Biji & Rempah Lainnya", desc: "Kluwek pilihan tua dan pekat untuk bumbu rawon dan brongkos.", image: "kluwek.jpeg" },
+            { id: 29, name: "KULABET", category: "Biji & Rempah Lainnya", desc: "Biji kulabet / klabet pilihan penguat aroma khas masakan kari dan gulai.", image: "kulabet.jpeg" },
+            { id: 30, name: "LADA HITAM", category: "Lada & Cabe", desc: "Biji lada hitam utuh asli Sumatra dengan rasa pedas hangat dan aroma tajam.", image: "lada hitam.jpeg" },
+            { id: 31, name: "LADA HITAM BUBUK", category: "Lada & Cabe", desc: "Lada hitam giling murni praktis untuk steak, sup, tumisan, dan marinasi.", image: "lada hitam bubuk.jpeg" },
+            { id: 32, name: "LADA PUTIH", category: "Lada & Cabe", desc: "Biji lada putih utuh bersih berkualitas tinggi untuk berbagai hidangan.", image: "lada putih.jpeg" },
+            { id: 33, name: "LADA PUTIH BUBUK", category: "Lada & Cabe", desc: "Bubuk lada putih asli tanpa campuran dengan rasa pedas hangat pas.", image: "lada putih bubuk.jpeg" },
+            { id: 34, name: "MASOYI", category: "Biji & Rempah Lainnya", desc: "Kulit kayu masoyi aromatik khas rempah Nusantara untuk jamu dan masakan.", image: "masoyi.jpeg" },
+            { id: 35, name: "PALA BUBUK", category: "Ketumbar & Pala", desc: "Bubuk biji pala murni harum lembut untuk sup, semur, dan adonan kue.", image: "pala bubuk.jpeg" },
+            { id: 36, name: "PALA LONJONG", category: "Ketumbar & Pala", desc: "Biji pala bentuk lonjong pilihan dengan kandungan minyak atsiri tinggi.", image: "pala lonjong.jpeg" },
+            { id: 37, name: "PALA PECAH", category: "Ketumbar & Pala", desc: "Biji pala pecah kering ekonomis siap giling untuk bumbu masakan.", image: "pala pecah.jpeg" },
+            { id: 38, name: "SELASIH", category: "Biji & Rempah Lainnya", desc: "Biji selasih kering bersih siap seduh untuk campuran es buah dan minuman segar.", image: "selasih.jpeg" },
+            { id: 39, name: "WIJEN HITAM", category: "Biji & Rempah Lainnya", desc: "Biji wijen hitam pilihan untuk taburan roti, kue, dan hidangan Asia.", image: "wijen hitam.jpeg" },
+            { id: 40, name: "WIJEN PUTIH", category: "Biji & Rempah Lainnya", desc: "Biji wijen putih bersih gurih untuk onde-onde, roti, dan saus wijen.", image: "wijen putih.jpeg" }
+        ];
+
+        /**
+         * ====================================================================
+         * 3. KATALOG JASA DESAIN MEDIA CETAK & KAOS CUSTOM (DENGAN FOTO)
+         * ====================================================================
+         */
+        const SERVICE_PRODUCTS = [
+            {
+                id: "srv-1",
+                badge: "Jasa Desain hingga siap Cetak",
+                title: "Desain Banner & Spanduk Usaha",
+                desc: "Desain spanduk toko, warung kuliner, brand UMKM, event, dan X-banner ukuran bebas dengan tata letak tajam siap naik cetak.",
+                priceNote: "Tanya Estimasi via WA",
+                waQuery: "Jasa Desain Banner & Spanduk",
+                image: "srv1.jpg"
+            },
+            {
+                id: "srv-2",
+                badge: "Jasa Desain",
+                title: "Desain Logo Brand & Identitas Usaha",
+                desc: "Pembuatan logo profesional untuk UMKM, brand rempah, kuliner, maupun komunitas lengkap dengan file master.",
+                priceNote: "Revisi Fleksibel",
+                waQuery: "Jasa Brand Identity",
+                image: "brand.jpg"
+            },
+            {
+                id: "srv-3",
+                badge: "Jasa siap Cetak",
+                title: "Cetak Desain yang sudah sempurna",
+                desc: "Cetak stiker botol, pouch kemasan produk, kartu nama, dan daftar menu agar kemasan terlihat menarik.",
+                priceNote: "Siap Cetak Resolusi Tinggi",
+                waQuery: "Jasa Cetak Stiker,Label,Benner,Brosur dan lain lain",
+                image: "cetak.jpg"
+            },
+            {
+                id: "srv-4",
+                badge: "Kaos Custom",
+                title: "Kaos Custom Sablon Satuan & Desain Bebas",
+                desc: "Bisa pesan mulai dari 1 pcs dengan desain tulisan atau gambar sesuai permintaan Anda. Bahan Cotton combed 30/24s nyaman dipakai.",
+                priceNote: "Order Satuan / Ecer",
+                waQuery: "Pemesanan Kaos Custom Satuan",
+                image: "kaos custom2.jpg"
+            },
+            {
+                id: "srv-5",
+                badge: "Kaos Custom",
+                title: "Kaos Seragam Usaha, Kedai & Toko",
+                desc: "Pembuatan kaos seragam karyawan atau tim usaha dengan sablon logo brand yang rapi, awet, dan profesional.",
+                priceNote: "Harga Khusus Partai",
+                waQuery: "Pemesanan Kaos Seragam Usaha",
+                image: "kaos2.jpg"
+            },
+            {
+                id: "srv-6",
+                badge: "Kaos Custom",
+                title: "Kaos Komunitas, Panitia & Event",
+                desc: "Produksi kaos untuk acara komunitas, gathering, maupun kepanitiaan dengan pilihan warna bahan lengkap.",
+                priceNote: "Tanya Harga Lusinan",
+                waQuery: "Pemesanan Kaos Komunitas / Event",
+                image: "kaos komun.jpg"
+            }
+        ];
+
+        /**
+         * ====================================================================
+         * 4. PENGATURAN GALERI FOTO MANUAL
+         * ====================================================================
+         */
+        const GALLERY_ITEMS = [
+            {
+                title: "Kayu Manis & Rempah Original Sumatra",
+                category: "Rempah Sumatra",
+                caption: "Stok rempah kering utuh original langsung dari Sumatra dengan aroma kuat dan kualitas terjaga.",
+                imageUrl: "kayu manis rempah.jpg"
+            },
+            {
+                title: "Aneka Rempah Biji & Bubuk Murni",
+                category: "Rempah Sumatra",
+                caption: "Tersedia lada hitam, ketumbar, pala, cengkeh, dan aneka rempah giling murni asli Nusantara.",
+                imageUrl: "rempah biji.jpg"
+            },
+            {
+                title: "Desain Banner, Logo & Media Cetak",
+                category: "Jasa Desain Cetak",
+                caption: "Pengerjaan desain grafis profesional untuk spanduk, logo brand, dan stiker kemasan.",
+                imageUrl: "jasa desain cetak.jpg"
+            },
+            {
+                title: "Stiker Label Kemasan & Brosur",
+                category: "Jasa Desain Cetak",
+                caption: "Desain kemasan dan stiker produk UMKM siap cetak resolusi tinggi.",
+                imageUrl: "kemasan label.jpg"
+            },
+            {
+                title: "Produksi Kaos Custom Satuan & Lusinan",
+                category: "Kaos Custom",
+                caption: "Bahan katun nyaman dengan hasil sablon tajam dan awet untuk seragam maupun komunitas.",
+                imageUrl: "kaos custom.jpg"
+            },
+            {
+                title: "Kaos Custom Desain Bebas",
+                category: "Kaos Custom",
+                caption: "Bisa request desain sendiri untuk acara, branding usaha, atau pemakaian harian.",
+                imageUrl: "sablon custom.jpg"
+            }
+        ];
+        // State Filter, Pilihan Produk & Zoom Lightbox
+        let currentCategory = "Semua";
+        let currentSearch = "";
+        let selectedSpiceIds = new Set();
+        let isLightboxZoomed = false;
+
+        // Fungsi Helper Membuka WhatsApp dengan Pesan Otomatis
+        function openWhatsAppWithText(message) {
+            const encodedMessage = encodeURIComponent(message);
+            const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodedMessage}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // Chat WhatsApp Umum
+        function openWhatsAppGeneral() {
+            openWhatsAppWithText("Halo Sailiwa Store, saya ingin bertanya informasi mengenai Rempah Nusantara Original Sumatra dan layanan yang tersedia.");
+        }
+
+        // Buat Janji Kunjungan / Pemesanan via WhatsApp
+        function openWhatsAppAppointment() {
+            openWhatsAppWithText("Halo Sailiwa Store, saya ingin membuat janji untuk kunjungan / pemesanan produk. Kapan waktu yang tersedia?");
+        }
+
+        // Tanya Harga Rempah Spesifik
+        function openWhatsAppSpice(spiceName, category) {
+            const msg = `Halo Sailiwa Store, saya mau tanya harga dan ketersediaan untuk produk rempah:\n\n• Produk: *${spiceName}*\n• Kategori: ${category}\n\nMohon infonya ya, terima kasih.`;
+            openWhatsAppWithText(msg);
+        }
+
+        // Toggle Pilih Rempah untuk Tanya Banyak Sekaligus
+        function toggleSelectSpice(id) {
+            if (selectedSpiceIds.has(id)) {
+                selectedSpiceIds.delete(id);
+            } else {
+                selectedSpiceIds.add(id);
+            }
+            updateBulkBar();
+            renderSpices();
+        }
+
+        function clearSelectedSpices() {
+            selectedSpiceIds.clear();
+            updateBulkBar();
+            renderSpices();
+        }
+
+        function updateBulkBar() {
+            const bulkBar = document.getElementById("bulk-inquiry-bar");
+            const bulkCount = document.getElementById("bulk-count");
+            const clearInlineBtn = document.getElementById("clear-selection-btn");
+            const selectedInlineCount = document.getElementById("selected-count-inline");
+
+            const total = selectedSpiceIds.size;
+            if (bulkCount) bulkCount.textContent = total;
+            if (selectedInlineCount) selectedInlineCount.textContent = total;
+
+            if (total > 0) {
+                if (bulkBar) bulkBar.classList.remove("hidden");
+                if (clearInlineBtn) clearInlineBtn.classList.remove("hidden");
+            } else {
+                if (bulkBar) bulkBar.classList.add("hidden");
+                if (clearInlineBtn) clearInlineBtn.classList.add("hidden");
+            }
+        }
+
+        function sendBulkWhatsApp() {
+            if (selectedSpiceIds.size === 0) return;
+            const chosenItems = SPICES_DATA.filter(item => selectedSpiceIds.has(item.id));
+            const listText = chosenItems.map((item, idx) => `${idx + 1}. *${item.name}*`).join("\n");
+            const msg = `Halo Sailiwa Store, saya mau tanya daftar harga dan ketersediaan untuk beberapa rempah berikut:\n\n${listText}\n\nMohon infonya ya, terima kasih.`;
+            openWhatsAppWithText(msg);
+        }
+
+        // Tanya Layanan Desain atau Kaos Custom
+        function openWhatsAppService(serviceName) {
+            const msg = `Halo Sailiwa Store, saya tertarik dan ingin konsultasi mengenai layanan *${serviceName}*. Bisa info detail dan estimasi harganya?`;
+            openWhatsAppWithText(msg);
+        }
+
+        // Pengaturan Reset & Toggle Zoom pada Modal Gambar Penuh
+        function resetLightboxZoom() {
+            isLightboxZoomed = false;
+            const imgEl = document.getElementById("lightbox-img");
+            const containerEl = document.getElementById("lightbox-img-container");
+            const zoomIcon = document.getElementById("zoom-toggle-icon");
+            const zoomText = document.getElementById("zoom-toggle-text");
+
+            if (containerEl) {
+                containerEl.className = "bg-espresso-950 flex-1 overflow-auto flex items-center justify-center p-2 sm:p-4 min-h-[260px]";
+            }
+            if (imgEl) {
+                imgEl.className = "w-auto h-auto max-w-full max-h-[68vh] object-contain rounded-xl cursor-zoom-in transition-all duration-200 select-none";
+            }
+            if (zoomIcon) {
+                zoomIcon.setAttribute("data-lucide", "zoom-in");
+            }
+            if (zoomText) {
+                zoomText.textContent = "Perbesar";
+            }
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        }
+
+        function toggleLightboxZoom() {
+            const imgEl = document.getElementById("lightbox-img");
+            const containerEl = document.getElementById("lightbox-img-container");
+            const zoomIcon = document.getElementById("zoom-toggle-icon");
+            const zoomText = document.getElementById("zoom-toggle-text");
+
+            if (!imgEl || !containerEl) return;
+
+            isLightboxZoomed = !isLightboxZoomed;
+
+            if (isLightboxZoomed) {
+                containerEl.className = "bg-espresso-950 flex-1 overflow-auto block p-3 sm:p-5 min-h-[260px]";
+                imgEl.className = "w-[175%] sm:w-[140%] max-w-none h-auto mx-auto rounded-xl cursor-zoom-out transition-all duration-200 select-none";
+                if (zoomIcon) zoomIcon.setAttribute("data-lucide", "zoom-out");
+                if (zoomText) zoomText.textContent = "Perkecil";
+            } else {
+                resetLightboxZoom();
+                return;
+            }
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        }
+
+        // Fungsi Umum Membuka Modal Gambar Penuh
+        function openFullImageModal({ title, badge, imageUrl, caption, waAction }) {
+            const modal = document.getElementById("lightbox-modal");
+            const titleEl = document.getElementById("lightbox-title");
+            const badgeEl = document.getElementById("lightbox-badge");
+            const imgEl = document.getElementById("lightbox-img");
+            const captionEl = document.getElementById("lightbox-caption");
+            const waBtn = document.getElementById("lightbox-wa-btn");
+
+            if (!modal || !imgEl) return;
+
+            resetLightboxZoom();
+
+            if (titleEl) titleEl.textContent = title || "Detail Produk";
+            if (badgeEl) badgeEl.textContent = badge || "Sailiwa Store";
+            if (captionEl) captionEl.textContent = caption || "";
+
+            imgEl.onerror = function () {
+                handleImageFallback(this, title || "Sailiwa Store");
+            };
+            imgEl.src = imageUrl || "";
+            imgEl.alt = title || "Preview Gambar Penuh";
+
+            if (waBtn) {
+                if (typeof waAction === "function") {
+                    waBtn.classList.remove("hidden");
+                    waBtn.onclick = waAction;
+                } else {
+                    waBtn.classList.add("hidden");
+                    waBtn.onclick = null;
+                }
+            }
+
+            modal.classList.remove("hidden");
+            document.body.style.overflow = "hidden";
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        }
+
+        // Buka Gambar Penuh Produk Rempah
+        function openProductLightbox(spiceId) {
+            const spice = SPICES_DATA.find(item => item.id === spiceId);
+            if (!spice) return;
+            openFullImageModal({
+                title: spice.name,
+                badge: spice.category,
+                imageUrl: spice.image,
+                caption: spice.desc,
+                waAction: () => openWhatsAppSpice(spice.name, spice.category)
+            });
+        }
+
+        // Buka Gambar Penuh Layanan Desain & Kaos Custom
+        function openServiceLightbox(serviceId) {
+            const srv = SERVICE_PRODUCTS.find(item => item.id === serviceId);
+            if (!srv) return;
+            openFullImageModal({
+                title: srv.title,
+                badge: srv.badge,
+                imageUrl: srv.image,
+                caption: srv.desc,
+                waAction: () => openWhatsAppService(srv.waQuery)
+            });
+        }
+
+        // Buka Gambar Penuh Galeri
+        function openLightbox(index) {
+            const item = GALLERY_ITEMS[index];
+            if (!item) return;
+            openFullImageModal({
+                title: item.title,
+                badge: item.category,
+                imageUrl: item.imageUrl,
+                caption: item.caption,
+                waAction: null
+            });
+        }
+
+        // Tutup Modal Gambar Penuh
+        function closeLightbox() {
+            const modal = document.getElementById("lightbox-modal");
+            if (modal) {
+                modal.classList.add("hidden");
+            }
+            resetLightboxZoom();
+            document.body.style.overflow = "";
+        }
+
+        // Render Katalog 40+ Rempah dengan Gambar Produk (Klik kartu untuk lihat full gambar)
+        function renderSpices() {
+            const grid = document.getElementById("spice-grid");
+            const emptyState = document.getElementById("empty-state");
+            const countLabel = document.getElementById("catalog-count");
+            const resetBtn = document.getElementById("reset-filter-btn");
+
+            if (!grid) return;
+
+            const filtered = SPICES_DATA.filter(item => {
+                const matchCat = currentCategory === "Semua" || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(currentSearch.toLowerCase()) || 
+                                    item.desc.toLowerCase().includes(currentSearch.toLowerCase());
+                return matchCat && matchSearch;
+            });
+
+            if (countLabel) {
+                countLabel.textContent = `Menampilkan ${filtered.length} produk rempah Nusantara Original Sumatra`;
+            }
+            
+            if (resetBtn) {
+                if (currentSearch.trim() !== "" || currentCategory !== "Semua") {
+                    resetBtn.classList.remove("hidden");
+                } else {
+                    resetBtn.classList.add("hidden");
+                }
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                if (emptyState) emptyState.classList.remove("hidden");
+                return;
+            }
+
+            if (emptyState) emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(spice => {
+                const isSelected = selectedSpiceIds.has(spice.id);
+                const safeName = spice.name.replace(/'/g, "\\'");
+                return `
+                <div onclick="openProductLightbox(${spice.id})" class="cursor-pointer group bg-espresso-800 border ${isSelected ? 'border-caramel-400 ring-1 ring-caramel-400/50' : 'border-espresso-700 hover:border-caramel-500/70'} rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 shadow-md">
+                    <div>
+                        <!-- Foto Produk Rempah -->
+                        <div class="relative aspect-[16/10] bg-espresso-950 overflow-hidden">
+                            <img 
+                                src="${spice.image}" 
+                                alt="${spice.name} - Rempah Nusantara Original Sumatra" 
+                                loading="lazy"
+                                onerror="handleImageFallback(this, '${safeName}')"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/80 via-transparent to-espresso-950/20"></div>
+                            
+                            <!-- Badge Kategori -->
+                            <span class="absolute top-2.5 left-2.5 text-[10px] font-semibold px-2.5 py-1 rounded-lg bg-espresso-950/85 backdrop-blur-sm text-caramel-400 border border-espresso-700">
+                                ${spice.category}
+                            </span>
+
+                            <!-- Tombol Pilih Multi-Produk -->
+                            <button 
+                                onclick="event.stopPropagation(); toggleSelectSpice(${spice.id})" 
+                                title="Tandai untuk tanya beberapa produk sekaligus"
+                                class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg backdrop-blur-sm border transition-colors ${isSelected ? 'bg-caramel-500 text-espresso-950 border-caramel-500 font-bold' : 'bg-espresso-950/80 text-cream-200 border-espresso-600 hover:border-caramel-500 hover:text-caramel-400'}">
+                                <i data-lucide="${isSelected ? 'check-square' : 'plus'}" class="w-3 h-3"></i>
+                                <span>${isSelected ? 'Dipilih' : 'Pilih'}</span>
+                            </button>
+
+                            <!-- Petunjuk Lihat Gambar Penuh -->
+                            <span class="absolute bottom-2 right-2.5 inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-md bg-espresso-950/80 text-cream-200 opacity-85 group-hover:opacity-100 group-hover:text-caramel-400 transition-opacity">
+                                <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                                <span>Lihat Penuh</span>
+                            </span>
+                        </div>
+
+                        <!-- Detail Nama & Deskripsi -->
+                        <div class="p-4 pb-2">
+                            <h3 class="font-serif font-bold text-lg text-cream-100 leading-snug group-hover:text-caramel-400 transition-colors">
+                                ${spice.name}
+                            </h3>
+                            <p class="text-xs text-cream-300 mt-1.5 leading-relaxed line-clamp-2">
+                                ${spice.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Harga Tersembunyi & Tombol WA -->
+                    <div class="p-4 pt-3 mt-2 border-t border-espresso-700/70">
+                        <div class="flex items-center justify-between text-xs mb-2.5">
+                            <span class="text-cream-300">Harga:</span>
+                            <span class="font-semibold text-caramel-400">Tanya Admin</span>
+                        </div>
+                        <button 
+                            onclick="event.stopPropagation(); openWhatsAppSpice('${safeName}', '${spice.category}')" 
+                            class="w-full flex items-center justify-center gap-2 bg-espresso-900 hover:bg-caramel-500 text-caramel-400 hover:text-espresso-950 border border-caramel-500/40 hover:border-caramel-500 font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition-all active:scale-95">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Tanya Harga via WA</span>
+                        </button>
+                    </div>
+                </div>
+            `}).join("");
+
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        }
+
+        // Render Katalog Layanan Desain & Kaos Custom dengan Gambar (Klik untuk lihat full gambar)
+        function renderServices() {
+            const serviceGrid = document.getElementById("service-grid");
+            if (!serviceGrid) return;
+
+            serviceGrid.innerHTML = SERVICE_PRODUCTS.map(srv => {
+                const safeTitle = srv.title.replace(/'/g, "\\'");
+                const safeQuery = srv.waQuery.replace(/'/g, "\\'");
+                return `
+                <div onclick="openServiceLightbox('${srv.id}')" class="cursor-pointer group bg-espresso-800 border border-espresso-700 hover:border-caramel-500/80 rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 shadow-xl">
+                    <div>
+                        <div class="relative aspect-[16/10] bg-espresso-900 overflow-hidden">
+                            <img 
+                                src="${srv.image}" 
+                                alt="${srv.title} - Sailiwa Store" 
+                                loading="lazy"
+                                onerror="handleImageFallback(this, '${safeTitle}')"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-espresso-900/80 via-transparent to-espresso-950/20"></div>
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-espresso-950/85 backdrop-blur-sm text-xs font-bold text-caramel-400 border border-espresso-700">
+                                ${srv.badge}
+                            </span>
+                            <span class="absolute bottom-2.5 right-3 inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-espresso-950/80 text-cream-200 opacity-85 group-hover:opacity-100 group-hover:text-caramel-400 transition-opacity">
+                                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                <span>Lihat Penuh</span>
+                            </span>
+                        </div>
+                        <div class="p-6 pb-3">
+                            <h3 class="font-serif text-xl font-bold text-cream-100 group-hover:text-caramel-400 transition-colors">
+                                ${srv.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-cream-300 mt-2 leading-relaxed">
+                                ${srv.desc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-3 mt-2 border-t border-espresso-700/80">
+                        <div class="flex items-center justify-between text-xs mb-3">
+                            <span class="text-cream-300">Keterangan:</span>
+                            <span class="font-semibold text-caramel-400">${srv.priceNote}</span>
+                        </div>
+                        <button 
+                            onclick="event.stopPropagation(); openWhatsAppService('${safeQuery}')" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-caramel-500 hover:bg-caramel-600 text-espresso-950 font-bold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all active:scale-95">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Tanya & Pesan via WA</span>
+                        </button>
+                    </div>
+                </div>
+            `}).join("");
+        }
+
+        // Render Galeri Foto Manual
+        function renderGallery() {
+            const galleryGrid = document.getElementById("gallery-grid");
+            if (!galleryGrid) return;
+
+            galleryGrid.innerHTML = GALLERY_ITEMS.map((item, idx) => {
+                const safeTitle = item.title.replace(/'/g, "\\'");
+                return `
+                <div onclick="openLightbox(${idx})" class="group cursor-pointer bg-espresso-800 border border-espresso-700 hover:border-caramel-500 rounded-2xl overflow-hidden transition-all shadow-lg">
+                    <div class="aspect-[4/3] bg-espresso-950 overflow-hidden relative">
+                        <img 
+                            src="${item.imageUrl}" 
+                            alt="${item.title}" 
+                            onerror="handleImageFallback(this, '${safeTitle}')"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        >
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-espresso-950/85 backdrop-blur-sm text-[11px] font-semibold text-caramel-400 border border-espresso-700">
+                            ${item.category}
+                        </span>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-serif font-bold text-base text-cream-100 group-hover:text-caramel-400 transition-colors">${item.title}</h3>
+                        <p class="text-xs text-cream-300 mt-1 line-clamp-2">${item.caption}</p>
+                    </div>
+                </div>
+            `}).join("");
+        }
+
+        // Inisialisasi Halaman Saat Dimuat
+        document.addEventListener("DOMContentLoaded", () => {
+            // Set tahun berjalan
+            const yearEl = document.getElementById("current-year");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // Set informasi alamat & jam buka dari STORE_CONFIG
+            const addrEl = document.getElementById("store-address-display");
+            const landEl = document.getElementById("store-landmark-display");
+            const hoursEl = document.getElementById("store-hours-display");
+            const phoneEl = document.getElementById("store-phone-display");
+            const mapsLinkEl = document.getElementById("google-maps-link");
+
+            if (addrEl) addrEl.textContent = STORE_CONFIG.address;
+            if (landEl) landEl.textContent = STORE_CONFIG.landmark;
+            if (hoursEl) hoursEl.textContent = STORE_CONFIG.operatingHours;
+            if (phoneEl) phoneEl.textContent = STORE_CONFIG.whatsappDisplay;
+            if (mapsLinkEl) mapsLinkEl.href = STORE_CONFIG.googleMapsUrl;
+
+            // Render Peta Google Maps
+            if (STORE_CONFIG.googleMapsEmbedSrc && STORE_CONFIG.googleMapsEmbedSrc.trim() !== "") {
+                const mapContainer = document.getElementById("map-container");
+                if (mapContainer) {
+                    mapContainer.className = "flex-1 min-h-[280px] rounded-2xl overflow-hidden border border-espresso-700";
+                    mapContainer.innerHTML = `<iframe src="${STORE_CONFIG.googleMapsEmbedSrc}" class="w-full h-full min-h-[280px] border-0" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+                }
+            }
+
+            // Render katalog rempah, layanan jasa & kaos, serta galeri
+            renderSpices();
+            renderServices();
+            renderGallery();
+
+            // Event Listener Pencarian
+            const searchInput = document.getElementById("search-spice");
+            if (searchInput) {
+                searchInput.addEventListener("input", (e) => {
+                    currentSearch = e.target.value;
+                    renderSpices();
+                });
+            }
+
+            // Event Listener Filter Kategori
+            const catButtons = document.querySelectorAll(".cat-btn");
+            catButtons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    catButtons.forEach(b => {
+                        b.classList.remove("bg-caramel-500", "text-espresso-950", "font-semibold");
+                        b.classList.add("bg-espresso-900", "text-cream-200", "font-medium", "border", "border-espresso-600");
+                    });
+                    btn.classList.remove("bg-espresso-900", "text-cream-200", "font-medium", "border", "border-espresso-600");
+                    btn.classList.add("bg-caramel-500", "text-espresso-950", "font-semibold");
+                    
+                    currentCategory = btn.getAttribute("data-category");
+                    renderSpices();
+                });
+            });
+
+            // Tombol Reset Filter
+            const resetBtn = document.getElementById("reset-filter-btn");
+            if (resetBtn) {
+                resetBtn.addEventListener("click", () => {
+                    currentSearch = "";
+                    currentCategory = "Semua";
+                    if (searchInput) searchInput.value = "";
+                    if (catButtons[0]) catButtons[0].click();
+                });
+            }
+
+            // Tombol Hapus Pilihan Bulk
+            const clearSelBtn = document.getElementById("clear-selection-btn");
+            if (clearSelBtn) {
+                clearSelBtn.addEventListener("click", () => {
+                    clearSelectedSpices();
+                });
+            }
+
+            // Toggle Menu Mobile
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener("click", () => {
+                    mobileMenu.classList.toggle("hidden");
+                });
+            }
+
+            document.querySelectorAll(".mobile-link").forEach(link => {
+                link.addEventListener("click", () => {
+                    if (mobileMenu) mobileMenu.classList.add("hidden");
+                });
+            });
+
+            // Tutup modal gambar penuh dengan tombol Escape
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeLightbox();
+                }
+            });
+
+            // Inisialisasi ikon Lucide
+            if (typeof lucide !== "undefined") {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
